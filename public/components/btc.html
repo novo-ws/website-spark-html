@@ -1,3 +1,9 @@
+<span class="ticker" :hidden="loading">
+    <span class="tick-dot"></span>
+    ₿ {getFormattedValue(prices.data?.price)}
+</span>
+<span class="ticker-skeleton" :hidden="!loading">₿ .........</span>
+
 <script>
     const prices = useStore("prices");
     $: loading = prices.data === null;
@@ -9,12 +15,6 @@
         }).format(value);
     }
 </script>
-
-<span class="ticker" :hidden="loading">
-    <span class="tick-dot"></span>
-    ₿ {getFormattedValue(prices.data?.price)}
-</span>
-<span class="ticker-skeleton" :hidden="!loading">₿ .........</span>
 
 <style>
     .ticker {
