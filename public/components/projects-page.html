@@ -1,0 +1,66 @@
+<section class="page">
+  <header class="prog-head seq seq-1">
+    <h1 class="page-title">Program<span class="title-dot">.</span></h1>
+    <p class="slate prog-count">{total} reels · 2019 — {year}</p>
+  </header>
+  <div class="grid seq seq-2">
+    <template each="project in projects.all" key="project.slug">
+      <div import="/components/project-card" slug="{project.slug}"></div>
+    </template>
+  </div>
+</section>
+
+<script>
+  import { projects } from "../lib/data.js";
+  const head = useStore('head');
+  $: head.title = 'Novo · Projects';
+  let total = String(projects.all.length).padStart(2, '0');
+  let year = new Date().getFullYear();
+</script>
+
+<style>
+  .page {
+    min-height: var(--page-min-h);
+  }
+  .seq {
+    animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .seq-1 { animation-delay: 0.05s; }
+  .seq-2 { animation-delay: 0.2s; }
+  .prog-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 20px;
+    margin-bottom: 36px;
+  }
+  .prog-head .page-title {
+    margin-bottom: 0;
+  }
+  .title-dot {
+    color: var(--accent);
+  }
+  .prog-count {
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px 24px;
+    margin: 0;
+    width: 100%;
+  }
+  @media (min-width: 641px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1024px) {
+    .grid {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+  }
+</style>

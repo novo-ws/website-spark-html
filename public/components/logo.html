@@ -1,0 +1,25 @@
+<span class="logo" onclick="{theme.toggle}" title="Toggle theme"></span>
+
+<script>
+  const theme = useStore('theme');
+</script>
+
+<style>
+  .logo {
+    display: block;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--text);
+    cursor: pointer;
+    margin: 0 12px 0 0;
+    flex-shrink: 0;
+    transition: transform 0.2s, box-shadow 0.3s;
+  }
+  .logo:hover {
+    box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  .logo:active {
+    transform: scale(0.88);
+  }
+</style>

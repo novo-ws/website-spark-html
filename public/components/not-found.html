@@ -1,0 +1,131 @@
+<script>
+  export let message = "Nothing found here";
+  export let sub = "No reel by that name, or the link was wrong.";
+  export let href = "/";
+  export let label = "Back home";
+  const head = useStore('head');
+  $: head.title = 'Novo · 404';
+</script>
+
+<section class="nf-page">
+  <div class="nf-inner">
+    <p class="nf-slate slate">Missing reel</p>
+    <h1 class="nf-code">404</h1>
+    <p class="nf-desc">{message}</p>
+    <p class="nf-sub">{sub}</p>
+    <a class="nf-link" href="{href}">
+      <span class="nf-arrow">&larr;</span>
+      <span>{label}</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .nf-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--page-min-h);
+    text-align: center;
+  }
+  .nf-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .nf-slate {
+    color: var(--accent);
+    margin-bottom: 8px;
+    animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .nf-code {
+    font-family: var(--display);
+    font-size: clamp(110px, 22vw, 220px);
+    font-weight: 900;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    color: var(--text);
+    animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    position: relative;
+  }
+  .nf-code::after {
+    content: '';
+    position: absolute;
+    bottom: 6px;
+    left: 10%;
+    width: 80%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0.6;
+  }
+  .nf-desc {
+    font-size: clamp(18px, 3vw, 26px);
+    font-family: var(--display);
+    font-weight: 700;
+    color: var(--text);
+    margin: 14px 0 12px;
+    animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  }
+  .nf-sub {
+    font-size: clamp(13px, 1.5vw, 15px);
+    color: var(--muted);
+    max-width: 400px;
+    line-height: 1.7;
+    margin: 0 0 36px;
+    animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+  }
+  .nf-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 32px;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--text);
+    text-decoration: none;
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .nf-link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+  }
+  .nf-link:hover::before,
+  .nf-link:focus-visible::before {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .nf-link:hover,
+  .nf-link:focus-visible {
+    border-color: var(--accent);
+  }
+  .nf-link span {
+    position: relative;
+    z-index: 2;
+    transition: color 0.25s;
+  }
+  .nf-link:hover span,
+  .nf-link:focus-visible span {
+    color: #070605;
+  }
+  .nf-arrow {
+    font-size: 16px;
+    transition: transform 0.25s;
+  }
+  .nf-link:hover .nf-arrow {
+    transform: translateX(-3px);
+  }
+</style>

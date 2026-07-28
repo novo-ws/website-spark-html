@@ -1,0 +1,165 @@
+<section class="page">
+  <div class="about-inner">
+    <p class="about-label slate">Novo · About the studio</p>
+    <h1 class="about-heading">We build<br /><span class="highlight">for the web</span>.</h1>
+    <p class="about-desc">A small studio based in <span class="miami">Miami</span>. We make sites, tools, and interfaces. Nothing ships until it works.</p>
+    <div class="about-stats">
+      <div class="stat">
+        <span class="stat-num">12+</span>
+        <span class="stat-label slate">Projects shipped</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">0%</span>
+        <span class="stat-label slate">Fluff</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">∞</span>
+        <span class="stat-label slate">All-nighters</span>
+      </div>
+    </div>
+    <button class="contact-btn" onclick={contact}>
+      <span class="btn-text">Say hello</span><span class="btn-arrow">&rarr;</span>
+    </button>
+  </div>
+</section>
+
+<script>
+  function contact() {
+    window.location.href = 'mailto:hello@novo.ws';
+  }
+</script>
+
+<style>
+  .page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--page-min-h);
+  }
+  .about-inner {
+    max-width: 680px;
+    width: 100%;
+    text-align: center;
+  }
+  .about-label {
+    color: var(--accent);
+    margin: 0 0 24px;
+    animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+  }
+  .about-heading {
+    font-family: var(--display);
+    font-size: clamp(40px, 6.5vw, 76px);
+    font-weight: 900;
+    letter-spacing: 0.005em;
+    line-height: 1.08;
+    margin: 0 0 28px;
+    animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  }
+  .highlight {
+    position: relative;
+    white-space: nowrap;
+  }
+  .highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 0.04em;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+  }
+  .miami {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .about-desc {
+    color: var(--muted);
+    font-size: clamp(15px, 1.8vw, 18px);
+    line-height: 1.8;
+    max-width: 520px;
+    margin: 0 auto 48px;
+    animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+  }
+  .about-stats {
+    display: flex;
+    justify-content: center;
+    gap: 56px;
+    margin-bottom: 52px;
+    animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .stat-num {
+    font-family: var(--display);
+    font-size: clamp(30px, 3.4vw, 42px);
+    font-weight: 900;
+    letter-spacing: 0.01em;
+    color: var(--text);
+  }
+  .contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 44px;
+    border: 1px solid var(--border-strong);
+    border-radius: 0;
+    background: transparent;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer !important;
+    transition: color 0.3s ease, border-color 0.3s ease;
+    font-family: var(--font);
+    position: relative;
+    overflow: hidden;
+    animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.65s both;
+  }
+  .contact-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+    z-index: 1;
+  }
+  .contact-btn:hover::before,
+  .contact-btn:focus-visible::before {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .contact-btn:hover,
+  .contact-btn:focus-visible {
+    border-color: var(--accent);
+  }
+  .contact-btn:hover .btn-text,
+  .contact-btn:hover .btn-arrow,
+  .contact-btn:focus-visible .btn-text,
+  .contact-btn:focus-visible .btn-arrow {
+    color: #070605;
+  }
+  .btn-text, .btn-arrow {
+    position: relative;
+    z-index: 2;
+    transition: color 0.3s ease;
+  }
+  .btn-arrow {
+    font-size: 18px;
+    transition: transform 0.3s ease, color 0.3s ease;
+  }
+  .contact-btn:hover .btn-arrow {
+    transform: translateX(4px);
+  }
+  @media (max-width: 480px) {
+    .about-stats {
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+  }
+</style>

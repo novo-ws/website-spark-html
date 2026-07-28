@@ -1,0 +1,87 @@
+<div class="dds">
+  <p class="dds-prefix slate">Novo · Services</p>
+  <div class="dds-track">
+    <template each="w in DDS">
+      <div :class="DDS[currentService] === w ? 'word active' : 'word'">
+        <span>We <em>{w.slice(0, -1)}</em></span><span class="dot">{w.slice(-1)}</span>
+      </div>
+    </template>
+  </div>
+  <p class="dds-sub">Full-stack work, out of Miami.</p>
+</div>
+
+<script>
+let currentService = 0;
+const DDS = ['Design.', 'Develop.', 'Ship.'];
+onMount(() => {
+  let c = 0;
+  const looper = setInterval(() => {
+    currentService = c;
+    c++;
+    if (c === DDS.length) c = 0;
+  }, 2400);
+  return () => clearInterval(looper);
+});
+</script>
+
+<style>
+  .dds {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 60vh;
+    gap: 20px;
+    position: relative;
+  }
+  .dds-prefix {
+    color: var(--accent);
+    margin: 0 0 8px;
+    animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+  }
+  .dds-track {
+    position: relative;
+    height: 1.3em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    font-size: clamp(48px, 9vw, 120px);
+  }
+  .word {
+    position: absolute;
+    font-family: var(--display);
+    font-size: inherit;
+    font-weight: 900;
+    letter-spacing: 0.005em;
+    line-height: 1.1;
+    white-space: nowrap;
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(6px);
+    pointer-events: none;
+    color: var(--text);
+  }
+  .word em {
+    font-style: normal;
+  }
+  .word.active {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+  .dot {
+    color: var(--accent);
+  }
+  .dds-sub {
+    font-size: clamp(13px, 1.6vw, 16px);
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 40px 0 0;
+    font-weight: 400;
+    animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+  }
+</style>

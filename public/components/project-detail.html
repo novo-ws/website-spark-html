@@ -1,0 +1,197 @@
+<template if="project">
+  <section class="page">
+    <div class="detail-head seq seq-1">
+      <a class="back-btn slate" href="/projects">&larr; Full program</a>
+      <span class="detail-num slate">Reel Nº {num} / {total}</span>
+    </div>
+    <div class="screen seq seq-2">
+      <div class="leader" :hidden="loaded"></div>
+      <img
+        :class="loaded ? 'detail-img loaded' : 'detail-img'"
+        src="{imgUrl}"
+        alt="{project.name}"
+        decoding="async"
+        onload="{imgDone}"
+        onerror="{imgDone}"
+      />
+    </div>
+    <div class="detail-foot seq seq-3">
+      <div>
+        <p class="slate detail-tag" :hidden="!project.tag">{project.tag}</p>
+        <h1 class="detail-name">{project.name}</h1>
+      </div>
+      <a
+        class="detail-link"
+        href="{project.url}"
+        target="_blank"
+        rel="noopener noreferrer"
+        :hidden="!project.url"
+        >Visit site &rarr;</a
+      >
+    </div>
+  </section>
+</template>
+<template if="!project">
+  <div
+    import="/components/not-found"
+    message="Project not found"
+    sub="No project matches this slug."
+    href="/projects"
+    label="Back to projects"
+  ></div>
+</template>
+
+<script>
+  import { projects } from '../lib/data.js';
+  const route = useStore("route");
+  const head = useStore('head');
+
+  let project;
+  $: project = projects.all.find((p) => p.slug === route.params.slug);
+  $: num = project ? String(projects.all.indexOf(project) + 1).padStart(2, '0') : '';
+  $: total = String(projects.all.length).padStart(2, '0');
+  $: imgUrl = project ? `/images/${project.slug}.webp` : "";
+  $: head.title = project ? `${project.name} · Novo` : 'Novo · 404';
+
+  let loaded = false;
+  function imgDone() { loaded = true; }
+</script>
+
+<style>
+  .page {
+      min-height: var(--page-min-h);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+  }
+  .seq {
+      animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .seq-1 { animation-delay: 0.05s; }
+  .seq-2 { animation-delay: 0.15s; }
+  .seq-3 { animation-delay: 0.3s; }
+  .detail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+  }
+  .back-btn {
+      display: inline-block;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      text-decoration: none;
+      padding: 10px 20px;
+      transition: color 0.25s, border-color 0.25s;
+      cursor: pointer !important;
+  }
+  .back-btn:hover,
+  .back-btn:focus-visible {
+      color: var(--text);
+      border-color: var(--border-strong);
+  }
+  .detail-num {
+      color: var(--accent);
+  }
+  .screen {
+      position: relative;
+      border: 1px solid var(--border);
+      background: #000;
+      padding: clamp(12px, 2.5vw, 28px) 0;
+      box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7);
+  }
+  [data-theme="light"] .screen {
+      background: #171310;
+      box-shadow: 0 30px 80px -40px rgba(60, 45, 20, 0.5);
+  }
+  .detail-img {
+      width: 100%;
+      max-height: 52vh;
+      min-height: 200px;
+      object-fit: cover;
+      display: block;
+      filter: saturate(0.95);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+  }
+  .detail-img.loaded {
+      opacity: 1;
+  }
+  .leader {
+      position: absolute;
+      inset: clamp(12px, 2.5vw, 28px) 0;
+      background:
+        linear-gradient(var(--border-strong), var(--border-strong)) center / 100% 1px no-repeat,
+        linear-gradient(var(--border-strong), var(--border-strong)) center / 1px 100% no-repeat,
+        repeating-linear-gradient(to bottom, transparent 0 10px, var(--sk-light) 10px 26px, transparent 26px 36px) 12px 0 / 12px 100% no-repeat,
+        repeating-linear-gradient(to bottom, transparent 0 10px, var(--sk-light) 10px 26px, transparent 26px 36px) calc(100% - 12px) 0 / 12px 100% no-repeat,
+        var(--sk-dark);
+  }
+  .leader::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(30%, 220px);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border: 1px solid var(--border-strong);
+      border-radius: 50%;
+  }
+  .leader::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(30%, 220px);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, color-mix(in srgb, var(--accent) 45%, transparent), transparent 70deg, transparent);
+      animation: leader-sweep 1.1s linear infinite;
+      opacity: 0.8;
+  }
+  @keyframes leader-sweep {
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+  .detail-foot {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+  }
+  .detail-tag {
+      color: var(--accent);
+      margin-bottom: 8px;
+  }
+  .detail-name {
+      font-family: var(--display);
+      font-size: clamp(32px, 4.5vw, 52px);
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      line-height: 1.05;
+  }
+  .detail-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-family: var(--font);
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+  }
+  .detail-link:hover,
+  .detail-link:focus-visible {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #070605;
+  }
+</style>

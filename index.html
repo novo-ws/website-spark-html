@@ -1,0 +1,231 @@
+<!--
+
+  ███████ ██████   █████  ██████  ██   ██      ██   ██ ████████ ███    ███ ██
+  ██      ██   ██ ██   ██ ██   ██ ██  ██       ██   ██    ██    ████  ████ ██
+  ███████ ██████  ███████ ██████  █████   ███  ███████    ██    ██ ████ ██ ██
+       ██ ██      ██   ██ ██   ██ ██  ██       ██   ██    ██    ██  ██  ██ ██
+  ███████ ██      ██   ██ ██   ██ ██   ██      ██   ██    ██    ██      ██ ███████
+
+  Built with SPARK-HTML v1.8.2 by hand
+  https://spark-html.dev
+
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Novo · Latest</title>
+    <link rel="icon" href="/favicon.ico" sizes="16x16" />
+    <style>
+      *,
+      *::before,
+      *::after {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+      }
+      :root {
+          --hud-x: 56px;
+          --hud-y: 64px;
+          --bg: #070605;
+          --surface: #0d0b09;
+          --border: #201c16;
+          --border-strong: #3d362b;
+          --text: #efe7d8;
+          --muted: #9a8f7d;
+          --muted-dim: #5c5548;
+          --muted-nav: #6e6558;
+          --accent: #f7931a;
+          --btc: #f7931a;
+          --sk-dark: #12100c;
+          --sk-mid: #1b1813;
+          --sk-light: #26221a;
+          --font: "JetBrains Mono", ui-monospace, monospace;
+          --display: "Bodoni Moda", "Didot", "Bodoni MT", serif;
+          --mono:
+              ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+          --page-min-h: calc(100vh - 2 * var(--hud-y) - 32px);
+          --grain-opacity: 0.05;
+      }
+      [data-theme="light"] {
+          --bg: #f2ecdf;
+          --surface: #f9f5ec;
+          --border: #ddd4c2;
+          --border-strong: #b5ab95;
+          --text: #171310;
+          --muted: #6e6455;
+          --muted-dim: #a99e89;
+          --muted-nav: #8d8371;
+          --accent: #b86b00;
+          --btc: #b86b00;
+          --sk-dark: #e6dfcf;
+          --sk-mid: #ddd4c2;
+          --sk-light: #d2c8b3;
+          --grain-opacity: 0.035;
+      }
+      [data-theme="light"] ::selection {
+          background: #171310;
+          color: #f2ecdf;
+      }
+      html {
+          background: var(--bg);
+      }
+      body {
+          min-height: 100vh;
+          background: var(--bg);
+          color: var(--text);
+          font-family: var(--font);
+          line-height: 1.6;
+          -webkit-font-smoothing: antialiased;
+      }
+      body::after {
+          content: '';
+          position: fixed;
+          inset: -50%;
+          width: 200%;
+          height: 200%;
+          pointer-events: none;
+          z-index: 9999;
+          opacity: var(--grain-opacity);
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+          animation: grain 0.9s steps(4) infinite;
+      }
+      @keyframes grain {
+          0% { transform: translate(0, 0); }
+          25% { transform: translate(-2%, 3%); }
+          50% { transform: translate(3%, -2%); }
+          75% { transform: translate(-3%, -3%); }
+          100% { transform: translate(2%, 2%); }
+      }
+      body::before {
+          content: '';
+          position: fixed;
+          inset: 0;
+          pointer-events: none;
+          z-index: 9998;
+          background: radial-gradient(ellipse 130% 130% at 50% 45%, transparent 60%, rgba(0, 0, 0, 0.28) 100%);
+      }
+      [data-theme="light"] body::before {
+          background: radial-gradient(ellipse 130% 130% at 50% 45%, transparent 65%, rgba(60, 45, 20, 0.1) 100%);
+      }
+      ::selection {
+          background: var(--accent);
+          color: #070605;
+      }
+      [hidden] {
+          display: none !important;
+      }
+      .page-title {
+          font-family: var(--display);
+          font-size: clamp(40px, 6vw, 64px);
+          font-weight: 900;
+          letter-spacing: 0.01em;
+          line-height: 1.05;
+          color: var(--text);
+          margin: 0 0 20px;
+      }
+      .slate {
+          font-family: var(--font);
+          font-size: 11px;
+          font-weight: 500;
+          letter-spacing: 0.22em;
+          text-transform: uppercase;
+          color: var(--muted-dim);
+      }
+      .shimmer {
+          background: linear-gradient(
+              110deg,
+              var(--sk-dark) 25%,
+              var(--sk-mid) 35%,
+              var(--sk-light) 45%,
+              var(--sk-mid) 55%,
+              var(--sk-dark) 65%
+          );
+          background-size: 300% 100%;
+          animation: shimmer 2s ease-in-out infinite;
+          border-radius: 4px;
+      }
+      @keyframes shimmer {
+          0% {
+              background-position: 300% 0;
+          }
+          50% {
+              background-position: -100% 0;
+          }
+          100% {
+              background-position: -300% 0;
+          }
+      }
+      @keyframes rise {
+          from {
+              opacity: 0;
+              transform: translateY(26px);
+          }
+          to {
+              opacity: 1;
+              transform: translateY(0);
+          }
+      }
+      .stage {
+          min-height: 100vh;
+          padding: var(--hud-y) var(--hud-x);
+          max-width: 1440px;
+          margin: 0 auto;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible {
+          outline: 2px solid var(--accent);
+          outline-offset: 3px;
+      }
+      main:focus,
+      [tabindex="-1"]:focus {
+          outline: none;
+      }
+      @media (max-width: 768px) {
+          :root {
+              --hud-x: 20px;
+              --hud-y: 72px;
+              --page-min-h: calc(100vh - 2 * var(--hud-y) - 16px);
+          }
+      }
+      @media (prefers-reduced-motion: reduce) {
+          *,
+          *::before,
+          *::after {
+              animation-duration: 0.01ms !important;
+              animation-iteration-count: 1 !important;
+              transition-duration: 0.01ms !important;
+          }
+          body::after {
+              animation: none;
+          }
+      }
+    </style>
+  </head>
+  <body>
+    <div import="/components/hud"></div>
+    <main class="stage">
+      <template route="/"><div import="/components/start-page"></div></template>
+      <template route="/projects">
+        <template route="/projects"
+          ><div import="/components/projects-page"></div
+        ></template>
+        <template route="/projects/:slug"
+          ><div import="/components/project-detail"></div
+        ></template>
+      </template>
+      <template route="/services"
+        ><div import="/components/services-page"></div
+      ></template>
+      <template route="/about"
+        ><div import="/components/about-page"></div
+      ></template>
+      <template route="*"><div import="/components/not-found"></div></template>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

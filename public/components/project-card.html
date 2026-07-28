@@ -1,0 +1,174 @@
+<a class="card" href="/projects/{slug}">
+  <div class="card-thumb">
+    <div class="leader" :hidden="loaded"></div>
+    <img
+      :class="loaded ? 'card-img loaded' : 'card-img'"
+      src="{imgUrl}"
+      alt="{project.name}"
+      loading="lazy"
+      decoding="async"
+      onload="{imgDone}"
+      onerror="{imgDone}"
+    />
+    <span class="card-tag slate" :hidden="!project.tag">{project.tag}</span>
+  </div>
+  <div class="card-label-area">
+    <div class="card-slate">
+      <span class="card-num slate">Nº {num}</span>
+      <span class="card-rule"></span>
+      <span class="card-label">{project.name}</span>
+    </div>
+  </div>
+</a>
+
+<script>
+  import { projects } from '../lib/data.js';
+  export let slug = '';
+
+  $: project = projects.all.find(p => p.slug === slug) || { name: slug };
+  $: num = String(projects.all.findIndex(p => p.slug === slug) + 1).padStart(2, '0');
+  $: imgUrl = `/images/${slug}.webp`;
+
+  let loaded = false;
+  function imgDone() { loaded = true; }
+</script>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .card-thumb {
+    aspect-ratio: 2 / 1;
+    background: var(--sk-dark);
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--border);
+  }
+  .card-thumb::before,
+  .card-thumb::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 0;
+    background: var(--bg);
+    z-index: 2;
+    transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .card-thumb::before { top: 0; }
+  .card-thumb::after { bottom: 0; }
+  .card:hover .card-thumb::before,
+  .card:hover .card-thumb::after,
+  .card:focus-visible .card-thumb::before,
+  .card:focus-visible .card-thumb::after {
+    height: 7%;
+  }
+
+  .leader {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(var(--border-strong), var(--border-strong)) center / 100% 1px no-repeat,
+      linear-gradient(var(--border-strong), var(--border-strong)) center / 1px 100% no-repeat,
+      repeating-linear-gradient(to bottom, transparent 0 8px, var(--sk-light) 8px 20px, transparent 20px 28px) 8px 0 / 10px 100% no-repeat,
+      repeating-linear-gradient(to bottom, transparent 0 8px, var(--sk-light) 8px 20px, transparent 20px 28px) calc(100% - 8px) 0 / 10px 100% no-repeat,
+      var(--sk-dark);
+  }
+  .leader::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 34%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border: 1px solid var(--border-strong);
+    border-radius: 50%;
+  }
+  .leader::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 34%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, color-mix(in srgb, var(--accent) 45%, transparent), transparent 70deg, transparent);
+    animation: leader-sweep 1.1s linear infinite;
+    opacity: 0.8;
+  }
+  @keyframes leader-sweep {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  .card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0;
+    filter: saturate(0.85) contrast(1.02);
+    transition: opacity 0.6s ease, transform 6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+  }
+  .card-img.loaded {
+    opacity: 1;
+  }
+  .card:hover .card-img,
+  .card:focus-visible .card-img {
+    transform: scale(1.06);
+    filter: saturate(1) contrast(1.04);
+  }
+  .card-tag {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 3;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    backdrop-filter: blur(4px);
+  }
+  .card-label-area {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+  }
+  .card-slate {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    width: 100%;
+    padding: 14px 2px 10px;
+  }
+  .card-num {
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .card-rule {
+    height: 1px;
+    background: var(--border);
+    flex: 0 0 24px;
+    align-self: center;
+    transition: flex-basis 0.5s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s;
+  }
+  .card:hover .card-rule,
+  .card:focus-visible .card-rule {
+    flex-basis: 48px;
+    background: var(--accent);
+  }
+  .card-label {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+</style>

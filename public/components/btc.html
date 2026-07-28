@@ -1,0 +1,73 @@
+<script>
+    const prices = useStore("prices");
+    $: loading = prices.data === null;
+
+    function getFormattedValue(value) {
+        if (value == null) return "—";
+        return Intl.NumberFormat("en-US", {
+            maximumFractionDigits: 0,
+        }).format(value);
+    }
+</script>
+
+<span class="ticker" :hidden="loading">
+    <span class="tick-dot"></span>
+    ₿ {getFormattedValue(prices.data?.price)}
+</span>
+<span class="ticker-skeleton" :hidden="!loading">₿ .........</span>
+
+<style>
+    .ticker {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--mono);
+        font-size: clamp(14px, 1.6vw, 17px);
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        color: var(--accent);
+        white-space: nowrap;
+        margin: 0;
+        border: 1px solid var(--border);
+        padding: 8px 16px;
+        background: color-mix(in srgb, var(--surface) 80%, transparent);
+    }
+    .tick-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+        animation: tick-pulse 2s ease-in-out infinite;
+    }
+    @keyframes tick-pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.25; }
+    }
+    .ticker-skeleton {
+        font-family: var(--mono);
+        font-size: clamp(14px, 1.6vw, 17px);
+        white-space: nowrap;
+        margin: 0;
+        padding: 8px 16px;
+        color: transparent;
+        background: linear-gradient(
+            110deg,
+            var(--sk-mid) 25%,
+            var(--sk-light) 50%,
+            var(--sk-mid) 75%
+        );
+        background-size: 300% 100%;
+        animation: btc-shimmer 1.8s ease-in-out infinite;
+        -webkit-background-clip: text;
+        background-clip: text;
+        border-radius: 4px;
+    }
+    @keyframes btc-shimmer {
+        0% {
+            background-position: 300% 0;
+        }
+        100% {
+            background-position: -100% 0;
+        }
+    }
+</style>

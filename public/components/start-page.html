@@ -1,0 +1,110 @@
+<section class="page">
+  <p class="eyebrow slate seq seq-1">Novo · Miami · a studio in {count} scenes</p>
+  <div class="latest-header seq seq-2">
+    <h1 class="page-title">Latest<span class="title-dot">.</span></h1>
+  </div>
+  <div class="featured seq seq-3" :hidden="featured.length === 0">
+    <div class="feat-grid">
+      <template each="project in featured">
+        <div import="/components/project-card" slug="{project.slug}"></div>
+      </template>
+    </div>
+  </div>
+  <a class="more-btn seq seq-4" href="/projects">Full program &rarr;</a>
+</section>
+
+<script>
+  import { projects } from '../lib/data.js';
+  let featured = [];
+  let count = 0;
+  $: featured = projects.featured ?? [];
+  $: count = projects.all.length;
+</script>
+
+<style>
+  .page {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    min-height: var(--page-min-h);
+    justify-content: center;
+  }
+  .seq {
+    animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .seq-1 { animation-delay: 0.05s; }
+  .seq-2 { animation-delay: 0.15s; }
+  .seq-3 { animation-delay: 0.3s; }
+  .seq-4 { animation-delay: 0.5s; }
+  .eyebrow {
+    margin-bottom: 18px;
+  }
+  .title-dot {
+    color: var(--accent);
+  }
+  .latest-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+  .latest-header .page-title {
+    margin-bottom: 0;
+  }
+  .featured {
+    margin-bottom: 40px;
+  }
+  .feat-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .more-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    padding: 14px 48px;
+    border: 1px solid var(--border-strong);
+    border-radius: 0;
+    background: transparent;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer !important;
+    font-family: var(--font);
+    position: relative;
+    overflow: hidden;
+    transition: color 0.3s ease;
+    z-index: 0;
+  }
+  .more-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+    z-index: -1;
+  }
+  .more-btn:hover::before,
+  .more-btn:focus-visible::before {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .more-btn:hover,
+  .more-btn:focus-visible {
+    color: #070605;
+    border-color: var(--accent);
+  }
+  @media (min-width: 641px) {
+    .feat-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
