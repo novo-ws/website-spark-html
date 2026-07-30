@@ -5,113 +5,168 @@
 <span class="vf-tick vf-br"></span>
 
 <header class="vf-top">
-  <div class="vf-brand">
-    <div import="/components/logo"></div>
-    <div import="/components/footer"></div>
-  </div>
-  <div import="/components/nav"></div>
+    <div class="vf-brand">
+        <div import="/components/logo"></div>
+        <div import="/components/footer"></div>
+    </div>
+    <div import="/components/nav"></div>
 </header>
 
 <footer class="vf-bottom">
-  <span class="vf-meta slate">Miami · Handmade · Built with Spark-html · © {year} NOVO LLC</span>
-  <div import="/components/btc"></div>
+    <span class="vf-meta slate"
+        >Miami · Handmade · Built with Spark-html · © {year} NOVO WORK SYSTEMS
+        LLC</span
+    >
+    <div import="/components/btc"></div>
 </footer>
 
 <span class="vf-edge vf-edge-left slate">Scene · {scene}</span>
 <span class="vf-edge vf-edge-right slate">novo.ws · EST. Miami</span>
 
 <script>
-  let year = new Date().getFullYear();
-  const route = useStore('route');
-  let scene = 'Start';
-  $: scene = (() => {
-    const p = route.path || '/';
-    if (p === '/') return 'Start';
-    if (p.startsWith('/projects/')) return 'Reel · ' + p.split('/')[2];
-    const seg = p.split('/')[1] || '';
-    return seg ? seg.charAt(0).toUpperCase() + seg.slice(1) : 'Start';
-  })();
+    let year = new Date().getFullYear();
+    const route = useStore("route");
+    let scene = "Start";
+    $: scene = (() => {
+        const p = route.path || "/";
+        if (p === "/") return "Start";
+        if (p.startsWith("/projects/")) return "Reel · " + p.split("/")[2];
+        const seg = p.split("/")[1] || "";
+        return seg ? seg.charAt(0).toUpperCase() + seg.slice(1) : "Start";
+    })();
 </script>
 
 <style>
-  .vf-frame {
-    position: fixed;
-    inset: 44px 36px;
-    border: 1px solid var(--border);
-    pointer-events: none;
-    z-index: 90;
-  }
-  .vf-tick {
-    position: fixed;
-    width: 14px;
-    height: 14px;
-    z-index: 91;
-    pointer-events: none;
-    border: 0 solid var(--accent);
-  }
-  .vf-tl { top: 44px; left: 36px; border-top-width: 2px; border-left-width: 2px; }
-  .vf-tr { top: 44px; right: 36px; border-top-width: 2px; border-right-width: 2px; }
-  .vf-bl { bottom: 44px; left: 36px; border-bottom-width: 2px; border-left-width: 2px; }
-  .vf-br { bottom: 44px; right: 36px; border-bottom-width: 2px; border-right-width: 2px; }
-
-  .vf-top,
-  .vf-bottom {
-    position: fixed;
-    left: 56px;
-    right: 56px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    z-index: 100;
-    background: color-mix(in srgb, var(--bg) 82%, transparent);
-    backdrop-filter: blur(6px);
-    padding: 0 8px;
-  }
-  .vf-top { top: 20px; height: 48px; }
-  .vf-bottom { bottom: 20px; height: 48px; }
-
-  .vf-brand {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-
-  .vf-edge {
-    position: fixed;
-    top: 50%;
-    z-index: 95;
-    white-space: nowrap;
-    color: var(--muted-dim);
-    background: var(--bg);
-    padding: 6px 12px;
-    pointer-events: none;
-  }
-  .vf-edge-left {
-    left: 36px;
-    transform: translate(-50%, -50%) rotate(-90deg);
-    color: var(--accent);
-  }
-  .vf-edge-right {
-    right: 36px;
-    transform: translate(50%, -50%) rotate(90deg);
-  }
-
-  @media (max-width: 768px) {
-    .vf-frame { inset: 58px 8px; }
-    .vf-tl { top: 58px; left: 8px; }
-    .vf-tr { top: 58px; right: 8px; }
-    .vf-bl { bottom: 58px; left: 8px; }
-    .vf-br { bottom: 58px; right: 8px; }
-    .vf-top, .vf-bottom {
-      left: 8px;
-      right: 8px;
-      padding: 0 4px;
-      gap: 10px;
+    .vf-frame {
+        position: fixed;
+        inset: 44px 36px;
+        border: 1px solid var(--border);
+        pointer-events: none;
+        z-index: 90;
     }
-    .vf-top { top: 8px; height: 44px; }
-    .vf-bottom { bottom: 8px; height: 44px; justify-content: center; }
-    .vf-edge { display: none; }
-    .vf-meta { display: none; }
-  }
+    .vf-tick {
+        position: fixed;
+        width: 14px;
+        height: 14px;
+        z-index: 91;
+        pointer-events: none;
+        border: 0 solid var(--accent);
+    }
+    .vf-tl {
+        top: 44px;
+        left: 36px;
+        border-top-width: 2px;
+        border-left-width: 2px;
+    }
+    .vf-tr {
+        top: 44px;
+        right: 36px;
+        border-top-width: 2px;
+        border-right-width: 2px;
+    }
+    .vf-bl {
+        bottom: 44px;
+        left: 36px;
+        border-bottom-width: 2px;
+        border-left-width: 2px;
+    }
+    .vf-br {
+        bottom: 44px;
+        right: 36px;
+        border-bottom-width: 2px;
+        border-right-width: 2px;
+    }
+
+    .vf-top,
+    .vf-bottom {
+        position: fixed;
+        left: 56px;
+        right: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        z-index: 100;
+        background: color-mix(in srgb, var(--bg) 82%, transparent);
+        backdrop-filter: blur(6px);
+        padding: 0 8px;
+    }
+    .vf-top {
+        top: 20px;
+        height: 48px;
+    }
+    .vf-bottom {
+        bottom: 20px;
+        height: 48px;
+    }
+
+    .vf-brand {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .vf-edge {
+        position: fixed;
+        top: 50%;
+        z-index: 95;
+        white-space: nowrap;
+        color: var(--muted-dim);
+        background: var(--bg);
+        padding: 6px 12px;
+        pointer-events: none;
+    }
+    .vf-edge-left {
+        left: 36px;
+        transform: translate(-50%, -50%) rotate(-90deg);
+        color: var(--accent);
+    }
+    .vf-edge-right {
+        right: 36px;
+        transform: translate(50%, -50%) rotate(90deg);
+    }
+
+    @media (max-width: 768px) {
+        .vf-frame {
+            inset: 58px 8px;
+        }
+        .vf-tl {
+            top: 58px;
+            left: 8px;
+        }
+        .vf-tr {
+            top: 58px;
+            right: 8px;
+        }
+        .vf-bl {
+            bottom: 58px;
+            left: 8px;
+        }
+        .vf-br {
+            bottom: 58px;
+            right: 8px;
+        }
+        .vf-top,
+        .vf-bottom {
+            left: 8px;
+            right: 8px;
+            padding: 0 4px;
+            gap: 10px;
+        }
+        .vf-top {
+            top: 8px;
+            height: 44px;
+        }
+        .vf-bottom {
+            bottom: 8px;
+            height: 44px;
+            justify-content: center;
+        }
+        .vf-edge {
+            display: none;
+        }
+        .vf-meta {
+            display: none;
+        }
+    }
 </style>
