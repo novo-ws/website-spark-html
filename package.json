@@ -9,7 +9,7 @@
     "preview": "spark preview"
   },
   "dependencies": {
-    "spark-html": "^1.9.1",
+    "spark-html": "^1.10.0",
     "spark-html-font": "^1.0.0",
     "spark-html-head": "^1.0.0",
     "spark-html-motion": "^1.0.0",
