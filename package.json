@@ -9,7 +9,7 @@
     "preview": "spark preview"
   },
   "dependencies": {
-    "spark-html": "^1.8.2",
+    "spark-html": "^1.9.0",
     "spark-html-font": "^1.0.0",
     "spark-html-head": "^1.0.0",
     "spark-html-motion": "^1.0.0",
@@ -20,9 +20,9 @@
     "spark-html-websocket": "^1.0.0"
   },
   "devDependencies": {
-    "spark-html-bun": "^1.1.0",
-    "spark-prerender": "^1.0.0",
-    "spark-html-devtools": "^1.1.0",
+    "spark-html-bun": "^1.1.1",
+    "spark-prerender": "^1.0.1",
+    "spark-html-devtools": "^1.2.0",
     "spark-html-image": "^1.0.0"
   }
 }
