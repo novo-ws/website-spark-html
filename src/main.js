@@ -1,4 +1,3 @@
-import { store } from 'spark-html';
 import { router } from 'spark-html-router';
 import { theme } from 'spark-html-theme';
 import { head } from 'spark-html-head';
